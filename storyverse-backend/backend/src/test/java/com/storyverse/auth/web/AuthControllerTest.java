@@ -4,6 +4,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.storyverse.auth.domain.Role;
 import com.storyverse.auth.dto.AuthDtos.*;
 import com.storyverse.auth.service.AuthService;
+import com.storyverse.security.JwtService;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.autoconfigure.security.servlet.SecurityAutoConfiguration;
@@ -27,6 +28,7 @@ class AuthControllerTest {
     @Autowired MockMvc mvc;
     @Autowired ObjectMapper mapper;
     @MockBean AuthService authService;
+    @MockBean JwtService jwtService;
 
     private static final UserView USER =
             new UserView(1L, "a@b.com", "alice", "Alice", null, "READER", 0);

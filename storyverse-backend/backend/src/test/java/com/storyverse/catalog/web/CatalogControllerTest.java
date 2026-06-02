@@ -4,6 +4,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.storyverse.catalog.dto.CatalogDtos.*;
 import com.storyverse.catalog.service.CatalogService;
 import com.storyverse.common.AppExceptions.NotFoundException;
+import com.storyverse.security.JwtService;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -36,6 +37,7 @@ class CatalogControllerTest {
     @Autowired MockMvc mvc;
     @Autowired ObjectMapper mapper;
     @MockBean CatalogService catalog;
+    @MockBean JwtService jwtService;
 
     @AfterEach
     void clearSecurity() {

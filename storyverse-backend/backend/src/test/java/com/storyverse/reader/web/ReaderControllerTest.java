@@ -3,6 +3,7 @@ package com.storyverse.reader.web;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.storyverse.reader.domain.ReadingHistory;
 import com.storyverse.reader.repo.ReadingHistoryRepository;
+import com.storyverse.security.JwtService;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -36,6 +37,7 @@ class ReaderControllerTest {
     @Autowired MockMvc mvc;
     @Autowired ObjectMapper mapper;
     @MockBean ReadingHistoryRepository historyRepo;
+    @MockBean JwtService jwtService;
 
     @AfterEach
     void clearSecurity() {

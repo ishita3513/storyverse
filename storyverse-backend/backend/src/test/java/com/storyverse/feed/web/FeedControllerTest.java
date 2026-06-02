@@ -2,6 +2,7 @@ package com.storyverse.feed.web;
 
 import com.storyverse.catalog.dto.CatalogDtos.SeriesView;
 import com.storyverse.catalog.service.CatalogService;
+import com.storyverse.security.JwtService;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.autoconfigure.security.servlet.SecurityAutoConfiguration;
@@ -24,6 +25,7 @@ class FeedControllerTest {
 
     @Autowired MockMvc mvc;
     @MockBean CatalogService catalog;
+    @MockBean JwtService jwtService;
 
     private static SeriesView seriesView(Long id, String title) {
         return new SeriesView(id, 1L, title, "slug", "Synopsis", null, "FANTASY",

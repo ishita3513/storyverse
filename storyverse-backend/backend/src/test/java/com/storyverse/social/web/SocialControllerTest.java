@@ -1,6 +1,7 @@
 package com.storyverse.social.web;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.storyverse.security.JwtService;
 import com.storyverse.social.domain.SocialEntities.*;
 import com.storyverse.social.repo.BookmarkRepository;
 import com.storyverse.social.repo.CommentRepository;
@@ -37,6 +38,7 @@ class SocialControllerTest {
 
     @Autowired MockMvc mvc;
     @Autowired ObjectMapper mapper;
+    @MockBean JwtService jwtService;
     @MockBean FollowRepository follows;
     @MockBean BookmarkRepository bookmarks;
     @MockBean LikeRepository likes;
