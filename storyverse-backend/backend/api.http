@@ -1,0 +1,64 @@
+### StoryVerse API — quick smoke tests (VS Code REST Client / IntelliJ HTTP)
+@base = http://localhost:8080/api/v1
+
+### Health
+GET http://localhost:8080/actuator/health
+
+### Login (seeded creator)
+# @name login
+POST {{base}}/auth/login
+Content-Type: application/json
+
+{ "email": "mei@storyverse.app", "password": "password123" }
+
+### Capture token from the login response, then:
+@token = {{login.response.body.data.accessToken}}
+
+### Who am I
+GET {{base}}/auth/me
+Authorization: Bearer {{token}}
+
+### Home feed (public)
+GET {{base}}/feed/home
+
+### List series (public)
+GET {{base}}/series?sort=trending
+
+### Series detail
+GET {{base}}/series/1
+
+### Episodes
+GET {{base}}/series/1/episodes
+
+### Save reading progress (auth)
+POST {{base}}/reading/progress
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "episodeId": 1, "seriesId": 1, "progressPct": 42 }
+
+### Reading history (auth)
+GET {{base}}/reading/history
+Authorization: Bearer {{token}}
+
+### Like a series (auth)
+POST {{base}}/likes
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "targetType": "SERIES", "targetId": 1 }
+
+### Follow a creator (auth)
+POST {{base}}/follows/1
+Authorization: Bearer {{token}}
+
+### AI: generate description
+POST {{base}}/ai/describe
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "title": "Neon Ronin" }
+
+### Creator analytics (CREATOR role)
+GET {{base}}/creator/analytics?range=30d
+Authorization: Bearer {{token}}
