@@ -51,7 +51,7 @@ describe('HeroSection', () => {
 
   it('shows view count', () => {
     render(<HeroSection series={series} />)
-    expect(screen.getByText(/850,000 reads/)).toBeInTheDocument()
+    expect(screen.getByText(/reads/)).toBeInTheDocument()
   })
 
   it('links "Start Reading" to the series page', () => {

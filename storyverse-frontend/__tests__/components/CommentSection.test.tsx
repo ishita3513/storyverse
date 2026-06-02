@@ -85,7 +85,7 @@ describe('CommentSection — authenticated', () => {
     await userEvent.click(screen.getByText('Post comment'))
 
     await waitFor(() => expect(screen.getByText('Awesome!')).toBeInTheDocument())
-    expect(mockAddComment).toHaveBeenCalledWith(5, 'Awesome!', null)
+    expect(mockAddComment).toHaveBeenCalledWith(5, 'Awesome!')
   })
 
   it('clears the textarea after successful submission', async () => {

@@ -96,7 +96,7 @@ class CatalogControllerTest {
 
     @Test
     void get_returns404_whenSeriesNotFound() throws Exception {
-        when(catalog.get(99L)).thenThrow(new NotFoundException("series", 99L));
+        when(catalog.get(99L)).thenThrow(new NotFoundException("series not found"));
 
         mvc.perform(get("/api/v1/series/99"))
                 .andExpect(status().isNotFound());
@@ -118,7 +118,7 @@ class CatalogControllerTest {
 
     @Test
     void episodes_returns404_whenSeriesNotFound() throws Exception {
-        when(catalog.episodes(99L)).thenThrow(new NotFoundException("series", 99L));
+        when(catalog.episodes(99L)).thenThrow(new NotFoundException("series not found"));
 
         mvc.perform(get("/api/v1/series/99/episodes"))
                 .andExpect(status().isNotFound());
