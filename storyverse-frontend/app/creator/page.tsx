@@ -67,8 +67,8 @@ export default function CreatorPage() {
     setLoading(true)
     Promise.all([api.creator.analytics(range), api.creator.revenue()])
       .then(([a, r]) => {
-        setAnalytics(a as AnalyticsData)
-        setRevenue(r as RevenueData)
+        setAnalytics(a as unknown as AnalyticsData)
+        setRevenue(r as unknown as RevenueData)
       })
       .catch(() => {})
       .finally(() => setLoading(false))
