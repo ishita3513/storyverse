@@ -19,18 +19,13 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     const token = localStorage.getItem('sv_access')
-    if (!token) {
-      setLoading(false)
-      return
-    }
-    api.auth
-      .me()
-      .then(setUser)
-      .catch(() => {
-        localStorage.removeItem('sv_access')
-        localStorage.removeItem('sv_refresh')
-      })
-      .finally(() => setLoading(false))
+    const task = token
+      ? api.auth.me().then(setUser).catch(() => {
+          localStorage.removeItem('sv_access')
+          localStorage.removeItem('sv_refresh')
+        })
+      : Promise.resolve()
+    task.finally(() => setLoading(false))
   }, [])
 
   async function login(email: string, password: string) {

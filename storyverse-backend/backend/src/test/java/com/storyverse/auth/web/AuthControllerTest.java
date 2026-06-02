@@ -1,8 +1,11 @@
 package com.storyverse.auth.web;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.storyverse.auth.domain.Role;
-import com.storyverse.auth.dto.AuthDtos.*;
+import com.storyverse.auth.dto.AuthDtos.AuthResponse;
+import com.storyverse.auth.dto.AuthDtos.LoginRequest;
+import com.storyverse.auth.dto.AuthDtos.RefreshRequest;
+import com.storyverse.auth.dto.AuthDtos.SignupRequest;
+import com.storyverse.auth.dto.AuthDtos.UserView;
 import com.storyverse.auth.service.AuthService;
 import com.storyverse.security.JwtService;
 import org.junit.jupiter.api.Test;

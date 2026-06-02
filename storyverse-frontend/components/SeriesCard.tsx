@@ -5,7 +5,7 @@ export default function SeriesCard({ series }: { series: Series }) {
   return (
     <Link href={`/series/${series.id}`} className="group block">
       <div className="relative overflow-hidden rounded-xl bg-gray-900 transition-transform duration-200 group-hover:-translate-y-1">
-        <div className="aspect-[2/3] w-full bg-gray-800">
+        <div className="aspect-2/3 w-full bg-gray-800">
           {series.coverUrl ? (
             <img
               src={series.coverUrl}
@@ -13,7 +13,7 @@ export default function SeriesCard({ series }: { series: Series }) {
               className="h-full w-full object-cover"
             />
           ) : (
-            <div className="flex h-full items-center justify-center bg-gradient-to-br from-indigo-900 to-purple-900">
+            <div className="flex h-full items-center justify-center bg-linear-to-br from-indigo-900 to-purple-900">
               <span className="text-4xl font-bold text-indigo-300 opacity-60">
                 {series.title[0]}
               </span>

@@ -44,7 +44,7 @@ export default function WalletPage() {
       <h1 className="mb-6 text-2xl font-bold text-white">Wallet</h1>
 
       {/* Balance card */}
-      <div className="mb-8 rounded-2xl bg-gradient-to-br from-indigo-900 to-purple-900 p-6">
+      <div className="mb-8 rounded-2xl bg-linear-to-br from-indigo-900 to-purple-900 p-6">
         <p className="text-sm text-indigo-300">Current balance</p>
         <div className="mt-2 flex items-baseline gap-2">
           <span className="text-5xl font-bold text-white">

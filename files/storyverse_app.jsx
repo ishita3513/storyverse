@@ -606,7 +606,7 @@ function Landing({ onEnter, onAuth }) {
         </div>
       </nav>
       <header className="relative overflow-hidden px-5 pb-24 pt-16 text-center md:px-10">
-        <div className="absolute left-1/2 top-0 h-[500px] w-[800px] -translate-x-1/2 opacity-30" style={{ background: `radial-gradient(circle, ${C.coral}55, transparent 60%)` }} />
+        <div className="absolute left-1/2 top-0 h-125 w-200 -translate-x-1/2 opacity-30" style={{ background: `radial-gradient(circle, ${C.coral}55, transparent 60%)` }} />
         <div className="absolute right-10 top-40 h-64 w-64 opacity-20" style={{ background: `radial-gradient(circle, ${C.cyan}, transparent 60%)` }} />
         <div className="relative mx-auto max-w-3xl">
           <span className="rounded-full px-3 py-1 text-xs font-bold" style={{ background: C.coralDim, color: C.coral }}>✦ THE HOME FOR VISUAL STORYTELLING</span>
@@ -671,7 +671,7 @@ function Logo() {
 function Auth({ mode, onClose, onDone }) {
   const [m, setM] = useState(mode);
   return (
-    <div className="fixed inset-0 z-[60] flex items-center justify-center p-4" style={{ background: "#000000cc", backdropFilter: "blur(6px)" }} onClick={onClose}>
+    <div className="fixed inset-0 z-60 flex items-center justify-center p-4" style={{ background: "#000000cc", backdropFilter: "blur(6px)" }} onClick={onClose}>
       <div className="w-full max-w-sm rounded-3xl p-7" style={{ background: C.ink2, border: `1px solid ${C.line}` }} onClick={(e) => e.stopPropagation()}>
         <div className="mb-5 flex items-center justify-between"><Logo /><button onClick={onClose}><X color={C.muted} /></button></div>
         <h2 className="font-display text-2xl font-extrabold" style={{ color: C.text }}>{m === "login" ? "Welcome back" : "Join StoryVerse"}</h2>

@@ -16,8 +16,8 @@ export default function ReaderPage() {
   const [allEpisodes, setAllEpisodes] = useState<Episode[]>([])
   const [liked, setLiked] = useState(false)
   const [likeCount, setLikeCount] = useState(0)
-  const [progress, setProgress] = useState(0)
   const readerRef = useRef<HTMLDivElement>(null)
+  const progressBarRef = useRef<HTMLDivElement>(null)
   const saveTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
 
   const sid = Number(id)
@@ -40,7 +40,7 @@ export default function ReaderPage() {
       const scrolled = window.scrollY + window.innerHeight
       const total = el.offsetTop + el.scrollHeight
       const pct = Math.min(100, Math.round((scrolled / total) * 100))
-      setProgress(pct)
+      if (progressBarRef.current) progressBarRef.current.style.width = `${pct}%`
 
       if (saveTimer.current) clearTimeout(saveTimer.current)
       saveTimer.current = setTimeout(() => {
@@ -71,8 +71,8 @@ export default function ReaderPage() {
       {/* Progress bar */}
       <div className="fixed left-0 top-0 z-50 h-0.5 w-full bg-gray-800">
         <div
-          className="h-full bg-indigo-500 transition-all duration-300"
-          style={{ width: `${progress}%` }}
+          ref={progressBarRef}
+          className="h-full w-0 bg-indigo-500 transition-all duration-300"
         />
       </div>
 

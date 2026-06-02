@@ -12,9 +12,9 @@ export default function HeroSection({ series }: { series: Series }) {
             className="h-full w-full object-cover opacity-40"
           />
         ) : (
-          <div className="h-full w-full bg-gradient-to-br from-indigo-900 via-purple-900 to-gray-900" />
+          <div className="h-full w-full bg-linear-to-br from-indigo-900 via-purple-900 to-gray-900" />
         )}
-        <div className="absolute inset-0 bg-gradient-to-r from-gray-950 via-gray-950/70 to-transparent" />
+        <div className="absolute inset-0 bg-linear-to-r from-gray-950 via-gray-950/70 to-transparent" />
       </div>
 
       <div className="relative z-10 flex min-h-72 items-end p-8 md:min-h-96 md:p-12">
