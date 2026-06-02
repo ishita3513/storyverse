@@ -31,7 +31,7 @@ export default function WalletPage() {
     setPurchasing(bundleId)
     try {
       const res = await api.wallet.buyCoins(bundleId)
-      window.location.href = res.checkoutUrl
+      window.location.assign(res.checkoutUrl)
     } catch {
       setPurchasing(null)
     }
