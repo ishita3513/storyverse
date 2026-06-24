@@ -35,6 +35,7 @@ export default function Navbar() {
           <nav className="hidden items-center gap-6 md:flex">
             {navLink('/', 'Home')}
             {navLink('/series', 'Browse')}
+            {navLink('/contests', 'Contests')}
             {user?.role === 'CREATOR' && navLink('/creator', 'Studio')}
           </nav>
         </div>
@@ -51,6 +52,7 @@ export default function Navbar() {
               </Link>
               <span className="text-sm text-gray-400">{user.username}</span>
               <button
+                type="button"
                 onClick={handleLogout}
                 className="rounded-lg bg-gray-800 px-3 py-1.5 text-sm text-gray-300 transition hover:bg-gray-700"
               >

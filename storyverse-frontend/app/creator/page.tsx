@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { api } from '@/lib/api'
 import { useAuth } from '@/contexts/AuthContext'
+import UploadStudio from '@/components/creator/UploadStudio'
 
 interface AnalyticsData {
   creatorId: number
@@ -53,6 +54,7 @@ function BarChart({ data }: { data: Array<{ d: string; reads: number }> }) {
 export default function CreatorPage() {
   const { user, loading: authLoading } = useAuth()
   const router = useRouter()
+  const [tab, setTab] = useState<'analytics' | 'upload'>('analytics')
   const [analytics, setAnalytics] = useState<AnalyticsData | null>(null)
   const [revenue, setRevenue] = useState<RevenueData | null>(null)
   const [range, setRange] = useState('30d')
@@ -64,6 +66,7 @@ export default function CreatorPage() {
       router.push('/login')
       return
     }
+    if (tab !== 'analytics') return
     setLoading(true)
     Promise.all([api.creator.analytics(range), api.creator.revenue()])
       .then(([a, r]) => {
@@ -72,7 +75,7 @@ export default function CreatorPage() {
       })
       .catch(() => {})
       .finally(() => setLoading(false))
-  }, [user, authLoading, range, router])
+  }, [user, authLoading, range, router, tab])
 
   if (authLoading || loading) {
     return (
@@ -93,21 +96,49 @@ export default function CreatorPage() {
     <div className="mx-auto max-w-5xl px-4 py-8">
       <div className="mb-6 flex items-center justify-between">
         <h1 className="text-2xl font-bold text-white">Creator Studio</h1>
-        <div className="flex gap-1 rounded-xl bg-gray-900 p-1">
-          {['7d', '30d', '90d'].map((r) => (
-            <button
-              key={r}
-              onClick={() => setRange(r)}
-              className={`rounded-lg px-3 py-1 text-sm font-medium transition ${
-                range === r ? 'bg-indigo-600 text-white' : 'text-gray-400 hover:text-white'
-              }`}
-            >
-              {r}
-            </button>
-          ))}
-        </div>
+        {tab === 'analytics' && (
+          <div className="flex gap-1 rounded-xl bg-gray-900 p-1">
+            {['7d', '30d', '90d'].map((r) => (
+              <button
+                type="button"
+                key={r}
+                onClick={() => setRange(r)}
+                className={`rounded-lg px-3 py-1 text-sm font-medium transition ${
+                  range === r ? 'bg-indigo-600 text-white' : 'text-gray-400 hover:text-white'
+                }`}
+              >
+                {r}
+              </button>
+            ))}
+          </div>
+        )}
       </div>
 
+      {/* Tab switcher */}
+      <div className="mb-6 flex gap-1 rounded-xl bg-gray-900 p-1 w-fit">
+        <button
+          type="button"
+          onClick={() => setTab('analytics')}
+          className={`rounded-lg px-4 py-1.5 text-sm font-medium transition ${
+            tab === 'analytics' ? 'bg-indigo-600 text-white' : 'text-gray-400 hover:text-white'
+          }`}
+        >
+          Analytics
+        </button>
+        <button
+          type="button"
+          onClick={() => setTab('upload')}
+          className={`rounded-lg px-4 py-1.5 text-sm font-medium transition ${
+            tab === 'upload' ? 'bg-indigo-600 text-white' : 'text-gray-400 hover:text-white'
+          }`}
+        >
+          Upload Studio
+        </button>
+      </div>
+
+      {tab === 'upload' && <UploadStudio />}
+
+      {tab === 'analytics' && analytics && revenue && <>
       {/* Stats */}
       <div className="mb-6 grid grid-cols-2 gap-4 md:grid-cols-4">
         <StatCard
@@ -178,10 +209,11 @@ export default function CreatorPage() {
             <p className="mt-1 text-xl font-bold text-white">{revenue.nextPayout}</p>
           </div>
         </div>
-        <button className="mt-4 rounded-xl bg-green-700 px-5 py-2 text-sm font-medium text-white transition hover:bg-green-600">
+        <button type="button" className="mt-4 rounded-xl bg-green-700 px-5 py-2 text-sm font-medium text-white transition hover:bg-green-600">
           Request payout
         </button>
       </div>
+      </>}
     </div>
   )
 }

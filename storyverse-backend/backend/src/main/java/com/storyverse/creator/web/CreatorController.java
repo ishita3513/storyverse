@@ -1,19 +1,30 @@
 package com.storyverse.creator.web;
 
 import com.storyverse.common.ApiResponse;
+import com.storyverse.creator.dto.CreatorUploadDtos.*;
+import com.storyverse.creator.service.CreatorUploadService;
 import com.storyverse.security.CurrentUser;
+import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 
 import java.util.List;
 import java.util.Map;
 
 /**
- * Creator analytics. In production these are served from rollup tables /
- * the analytics warehouse. Stubbed with representative shapes.
+ * Creator analytics (stubbed) + full series/episode upload studio.
  */
 @RestController
 @RequestMapping("/api/v1/creator")
 public class CreatorController {
+
+    private final CreatorUploadService uploadService;
+
+    public CreatorController(CreatorUploadService uploadService) {
+        this.uploadService = uploadService;
+    }
+
+    // ── Analytics stubs ──────────────────────────────────────────────────────
 
     @GetMapping("/analytics")
     public ApiResponse<Map<String, Object>> analytics(@RequestParam(defaultValue = "30d") String range) {
@@ -52,5 +63,58 @@ public class CreatorController {
                 "lifetimeCents", 4_120_000,
                 "commissionRate", 0.20,
                 "nextPayout", "2026-06-15"));
+    }
+
+    // ── Upload Studio ─────────────────────────────────────────────────────────
+
+    @GetMapping("/my-series")
+    public ApiResponse<List<SeriesWithEpisodesView>> mySeries() {
+        return ApiResponse.ok(uploadService.mySeries(CurrentUser.id()));
+    }
+
+    @GetMapping("/series/{id}")
+    public ApiResponse<SeriesWithEpisodesView> seriesDetail(@PathVariable Long id) {
+        return ApiResponse.ok(uploadService.getSeriesDetail(id, CurrentUser.id()));
+    }
+
+    @PostMapping("/series")
+    public ApiResponse<SeriesWithEpisodesView> createSeries(@Valid @RequestBody SeriesCreateRequest req) {
+        return ApiResponse.ok(uploadService.createSeries(CurrentUser.id(), req));
+    }
+
+    @PatchMapping("/series/{id}")
+    public ApiResponse<SeriesWithEpisodesView> updateSeries(@PathVariable Long id,
+                                                             @RequestBody SeriesUpdateRequest req) {
+        return ApiResponse.ok(uploadService.updateSeries(id, CurrentUser.id(), req));
+    }
+
+    @PostMapping("/series/{id}/cover")
+    public ApiResponse<SeriesWithEpisodesView> uploadCover(@PathVariable Long id,
+                                                            @RequestParam("file") MultipartFile file) {
+        return ApiResponse.ok(uploadService.uploadCover(id, CurrentUser.id(), file));
+    }
+
+    @PatchMapping("/series/{id}/publish")
+    public ApiResponse<SeriesWithEpisodesView> publishSeries(@PathVariable Long id,
+                                                              @Valid @RequestBody PublishRequest req) {
+        return ApiResponse.ok(uploadService.publishSeries(id, CurrentUser.id(), req.status()));
+    }
+
+    @PostMapping("/series/{id}/episodes")
+    public ApiResponse<EpisodeWithPagesView> addEpisode(@PathVariable Long id,
+                                                         @Valid @RequestBody EpisodeCreateRequest req) {
+        return ApiResponse.ok(uploadService.addEpisode(id, CurrentUser.id(), req));
+    }
+
+    @PostMapping("/episodes/{id}/pages")
+    public ApiResponse<List<PageView>> uploadPages(@PathVariable Long id,
+                                                    @RequestParam("files") List<MultipartFile> files) {
+        return ApiResponse.ok(uploadService.uploadPages(id, CurrentUser.id(), files));
+    }
+
+    @DeleteMapping("/episodes/pages/{pageId}")
+    public ApiResponse<Map<String, Boolean>> deletePage(@PathVariable Long pageId) {
+        uploadService.deletePage(pageId, CurrentUser.id());
+        return ApiResponse.ok(Map.of("deleted", true));
     }
 }

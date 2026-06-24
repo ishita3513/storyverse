@@ -34,6 +34,13 @@ storyverse:
     refresh-ttl-seconds: 2592000   # 30 days
   commission:
     default-rate: 0.20
+  minio:
+    url: ${MINIO_URL:http://localhost:9000}
+    public-url: ${MINIO_PUBLIC_URL:http://localhost:9000}
+    access-key: ${MINIO_ACCESS_KEY:storyverse}
+    secret-key: ${MINIO_SECRET_KEY:storyverse123}
+    covers-bucket: covers
+    pages-bucket: pages
 
 management:
   endpoints:

@@ -3,21 +3,25 @@ package com.storyverse.catalog.web;
 import com.storyverse.catalog.dto.CatalogDtos.*;
 import com.storyverse.catalog.service.CatalogService;
 import com.storyverse.common.ApiResponse;
+import com.storyverse.creator.repo.EpisodePageRepository;
 import com.storyverse.security.CurrentUser;
 import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 
 import java.time.Instant;
 import java.util.List;
+import java.util.Map;
 
 @RestController
 @RequestMapping("/api/v1")
 public class CatalogController {
 
     private final CatalogService catalog;
+    private final EpisodePageRepository pageRepo;
 
-    public CatalogController(CatalogService catalog) {
+    public CatalogController(CatalogService catalog, EpisodePageRepository pageRepo) {
         this.catalog = catalog;
+        this.pageRepo = pageRepo;
     }
 
     @GetMapping("/series")
@@ -36,6 +40,18 @@ public class CatalogController {
     @GetMapping("/series/{id}/episodes")
     public ApiResponse<List<EpisodeView>> episodes(@PathVariable Long id) {
         return ApiResponse.ok(catalog.episodes(id));
+    }
+
+    @GetMapping("/episodes/{id}/pages")
+    public ApiResponse<List<Map<String, Object>>> episodePages(@PathVariable Long id) {
+        List<Map<String, Object>> pages = pageRepo.findByEpisodeIdOrderByPageIndexAsc(id)
+                .stream()
+                .map(p -> Map.<String, Object>of(
+                        "id", p.getId(),
+                        "pageIndex", p.getPageIndex(),
+                        "imageUrl", p.getImageUrl()))
+                .toList();
+        return ApiResponse.ok(pages);
     }
 
     @PostMapping("/series")

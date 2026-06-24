@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { useParams } from 'next/navigation'
-import { api, Episode, Series } from '@/lib/api'
+import { api, Episode, PageView, Series } from '@/lib/api'
 import { useAuth } from '@/contexts/AuthContext'
 import CommentSection from '@/components/CommentSection'
 
@@ -14,6 +14,8 @@ export default function ReaderPage() {
   const [series, setSeries] = useState<Series | null>(null)
   const [episode, setEpisode] = useState<Episode | null>(null)
   const [allEpisodes, setAllEpisodes] = useState<Episode[]>([])
+  const [pages, setPages] = useState<PageView[]>([])
+  const [pagesLoading, setPagesLoading] = useState(true)
   const [liked, setLiked] = useState(false)
   const [likeCount, setLikeCount] = useState(0)
   const readerRef = useRef<HTMLDivElement>(null)
@@ -32,6 +34,15 @@ export default function ReaderPage() {
       if (ep) setLikeCount(0)
     })
   }, [sid, eid])
+
+  useEffect(() => {
+    setPagesLoading(true)
+    api.series
+      .episodePages(eid)
+      .then(setPages)
+      .catch(() => setPages([]))
+      .finally(() => setPagesLoading(false))
+  }, [eid])
 
   useEffect(() => {
     function onScroll() {
@@ -104,19 +115,30 @@ export default function ReaderPage() {
               Sign in to read
             </Link>
           </div>
+        ) : pagesLoading ? (
+          <div className="space-y-2">
+            {Array.from({ length: 5 }).map((_, i) => (
+              <div key={i} className="w-full animate-pulse rounded-lg bg-gray-900" style={{ height: 420 }} />
+            ))}
+          </div>
+        ) : pages.length > 0 ? (
+          <div className="flex flex-col items-center gap-0">
+            {pages
+              .slice()
+              .sort((a, b) => a.pageIndex - b.pageIndex)
+              .map((p) => (
+                <img
+                  key={p.id}
+                  src={p.imageUrl}
+                  alt={`Page ${p.pageIndex + 1}`}
+                  className="w-full select-none"
+                  draggable={false}
+                />
+              ))}
+          </div>
         ) : (
-          <div className="prose prose-invert max-w-none">
-            <div className="rounded-2xl bg-gray-900 p-8 text-center text-gray-400">
-              <p className="text-lg">
-                [Episode content would be displayed here — panels, pages, or text depending on series format.]
-              </p>
-              <p className="mt-4 text-sm text-gray-600">
-                Scroll down to track reading progress and leave a comment.
-              </p>
-            </div>
-            <div className="mt-4 h-64 rounded-2xl bg-gray-800 opacity-40" />
-            <div className="mt-4 h-96 rounded-2xl bg-gray-800 opacity-30" />
-            <div className="mt-4 h-64 rounded-2xl bg-gray-800 opacity-20" />
+          <div className="rounded-2xl bg-gray-900 p-10 text-center text-gray-500">
+            <p>No pages uploaded for this episode yet.</p>
           </div>
         )}
       </div>
