@@ -110,7 +110,7 @@ class CatalogServiceTest {
     @Test
     void episodes_returnsEpisodeViewList_forExistingSeries() {
         when(seriesRepo.existsById(1L)).thenReturn(true);
-        when(episodeRepo.findBySeriesIdOrderByNumberDesc(1L))
+        when(episodeRepo.findBySeriesIdOrderByNumberAsc(1L))
                 .thenReturn(List.of(episode(1L, 1, "Pilot"), episode(2L, 2, "Rise")));
 
         List<EpisodeView> eps = service.episodes(1L);

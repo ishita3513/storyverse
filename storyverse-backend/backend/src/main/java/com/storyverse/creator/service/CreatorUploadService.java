@@ -148,7 +148,7 @@ public class CreatorUploadService {
     private SeriesWithEpisodesView toSeriesWithEpisodes(Series s, boolean includeEpisodes) {
         long epCount = episodeRepo.countBySeriesId(s.getId());
         List<EpisodeWithPagesView> episodes = includeEpisodes
-                ? episodeRepo.findBySeriesIdOrderByNumberDesc(s.getId())
+                ? episodeRepo.findBySeriesIdOrderByNumberAsc(s.getId())
                         .stream().map(this::toEpisodeWithPages).toList()
                 : List.of();
         return new SeriesWithEpisodesView(s.getId(), s.getCreatorId(), s.getTitle(),

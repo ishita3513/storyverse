@@ -5,7 +5,7 @@ export default function SeriesCard({ series }: { series: Series }) {
   return (
     <Link href={`/series/${series.id}`} className="group block">
       <div className="relative overflow-hidden rounded-xl bg-gray-900 transition-transform duration-200 group-hover:-translate-y-1">
-        <div className="aspect-2/3 w-full bg-gray-800">
+        <div className="aspect-5/14 w-full bg-gray-800">
           {series.coverUrl ? (
             <img
               src={series.coverUrl}

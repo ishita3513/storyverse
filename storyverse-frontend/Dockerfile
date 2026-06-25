@@ -10,6 +10,8 @@ FROM node:20-alpine AS builder
 WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
+ARG API_URL=http://localhost:8080
+ENV API_URL=${API_URL}
 ENV NEXT_TELEMETRY_DISABLED=1
 RUN npm run build
 

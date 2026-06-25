@@ -47,7 +47,7 @@ public class CatalogService {
     @Transactional(readOnly = true)
     public List<EpisodeView> episodes(Long seriesId) {
         if (!seriesRepo.existsById(seriesId)) throw new NotFoundException("Series not found");
-        return episodeRepo.findBySeriesIdOrderByNumberDesc(seriesId).stream()
+        return episodeRepo.findBySeriesIdOrderByNumberAsc(seriesId).stream()
                 .map(this::toEpisodeView).toList();
     }
 
