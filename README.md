@@ -2,6 +2,22 @@
 
 A full-stack comic and webtoon platform where creators publish series and readers discover and read them.
 
+## Demo
+
+![Storyverse walkthrough](docs/demo/storyverse-demo.gif)
+
+▶ [Watch the full-quality MP4 (1080p, 63 s)](docs/demo/storyverse-demo.mp4)
+
+### Features
+
+- **Home feed:** a hero spotlight plus Trending, New Episodes and Top Rated rows, built from live catalog data
+- **Browse:** sort the whole catalog by trending, latest or top rated, with paging
+- **Series pages:** episode list with read counts and release dates, bookmark and like, and premium episodes priced in coins
+- **Reader:** page-by-page vertical reader that saves reading progress automatically, with comments on every episode
+- **Auth:** JWT access tokens, refresh tokens stored in Redis and replaced on every refresh, and Reader / Creator / Admin roles enforced by Spring Security
+- **Creator Studio:** create series, set Draft / Ongoing / Completed, and upload covers and episode pages to MinIO (S3-compatible)
+- **Contests:** admin-run contests with coin prize pools, creator submissions, reader voting (a second click removes the vote) and winner selection when the contest closes
+
 ## Tech Stack
 
 | Layer | Technology |
